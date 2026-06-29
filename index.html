@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1stDibs · Key Actions on Homepage</title>
+  <!-- Close fallbacks for proprietary 1stDibs faces (Proxima Nova / Cardinal Classic Short) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,400;0,600;0,700&family=Playfair+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- ───────────────  Sidebar  ─────────────── -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar__top">
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation" aria-expanded="true">
+          <svg viewBox="0 0 18 14" width="18" height="14" aria-hidden="true">
+            <rect y="0" width="18" height="2" rx="1" fill="#222" />
+            <rect y="6" width="18" height="2" rx="1" fill="#222" />
+            <rect y="12" width="18" height="2" rx="1" fill="#222" />
+          </svg>
+        </button>
+        <div class="sidebar__logo"><img src="assets/logo.svg" alt="1stDibs" /></div>
+      </div>
+
+      <div class="sidebar__content">
+        <button class="create-listing" data-tip="Create Listing">
+          <img src="assets/add_circle.svg" alt="" />
+          <span>CREATE LISTING</span>
+        </button>
+
+        <nav class="nav">
+          <div class="nav__cell nav__cell--active" data-tip="Home">
+            <div class="nav__left">
+              <span class="nav__icon"><img src="assets/cottage.svg" alt="" /></span>
+              <span class="nav__label">Home</span>
+            </div>
+          </div>
+          <div class="nav__cell" data-tip="Recommendations">
+            <div class="nav__left">
+              <span class="nav__icon"><img src="assets/lightbulb.svg" alt="" /></span>
+              <span class="nav__label">Recommendations</span>
+              <span class="dot"></span>
+            </div>
+          </div>
+          <div class="nav__cell" data-tip="Listings">
+            <div class="nav__left">
+              <span class="nav__icon"><img src="assets/action_key.svg" alt="" /></span>
+              <span class="nav__label">Listings</span>
+            </div>
+          </div>
+          <div class="nav__cell" data-tip="Orders">
+            <div class="nav__left">
+              <span class="nav__icon"><img src="assets/local_mall.svg" alt="" /></span>
+              <span class="nav__label">Orders</span>
+              <span class="count-pill">23</span>
+            </div>
+          </div>
+          <div class="nav__cell" data-tip="Messages">
+            <div class="nav__left">
+              <span class="nav__icon"><img src="assets/3p.svg" alt="" /></span>
+              <span class="nav__label">Messages</span>
+            </div>
+          </div>
+          <div class="nav__cell" data-tip="Analytics">
+            <div class="nav__left">
+              <span class="nav__icon"><img src="assets/bar_chart.svg" alt="" /></span>
+              <span class="nav__label">Analytics</span>
+            </div>
+            <img class="nav__caret" src="assets/arrow_down.svg" alt="" />
+          </div>
+          <div class="nav__cell" data-tip="Advertising">
+            <div class="nav__left">
+              <span class="nav__icon"><img src="assets/campaign.svg" alt="" /></span>
+              <span class="nav__label">Advertising</span>
+            </div>
+          </div>
+          <div class="nav__cell" data-tip="Finance">
+            <div class="nav__left">
+              <span class="nav__icon"><img src="assets/account_balance.svg" alt="" /></span>
+              <span class="nav__label">Finance</span>
+            </div>
+            <img class="nav__caret" src="assets/arrow_down.svg" alt="" />
+          </div>
+          <div class="nav__cell" data-tip="Settings">
+            <div class="nav__left">
+              <span class="nav__icon"><img src="assets/production.svg" alt="" /></span>
+              <span class="nav__label">Settings</span>
+            </div>
+            <img class="nav__caret" src="assets/arrow_down.svg" alt="" />
+          </div>
+        </nav>
+      </div>
+
+      <div class="sidebar__account" data-tip="Marylebone Antiques">
+        <img class="avatar" src="assets/account_circle.svg" alt="" />
+        <span>Marylebone Antiques</span>
+        <img class="caret" src="assets/arrow_up.svg" alt="" />
+      </div>
+    </aside>
+
+    <!-- ───────────────  Main  ─────────────── -->
+    <main class="main" id="main" data-variant="1">
+      <header class="topbar">
+        <h1>Home</h1>
+        <div class="help">
+          <img src="assets/help.svg" alt="" />
+          <span>Help</span>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- ───  Left column  ─── -->
+        <div class="col-left">
+          <!-- Welcome / seller performance card -->
+          <section class="welcome">
+            <div class="welcome__greeting">
+              Welcome back<span class="comma">,</span>
+              <span class="name">Two Enlighten Antiques</span>
+            </div>
+
+            <div class="welcome__top">
+              <img class="seller-photo" src="assets/seller-photo.png" alt="Seller" />
+              <div class="rating-sales">
+                <div class="rating">
+                  <img src="assets/star.svg" alt="" />
+                  <span class="value">4.8 (32)</span>
+                </div>
+                <span class="sales-count">358 Sales on 1stDibs</span>
+              </div>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="seller-details">
+              <div class="tier">
+                <img class="tier-icon" src="assets/tier.svg" alt="" />
+                <span class="tier__name">Gold Seller</span>
+                <img class="info" src="assets/info.svg" alt="" />
+              </div>
+              <div class="info-lines">
+                <p>Located in San Francisco, CA</p>
+                <p>1stDibs seller since 2018, Established in 2015</p>
+                <p>Typical response time: 1 hour</p>
+              </div>
+            </div>
+
+            <div class="badges">
+              <span class="badge badge--blue"><img src="assets/badge_fast.svg" alt="" />Fast Responder</span>
+              <span class="badge"><img src="assets/badge_ship.svg" alt="" />Exceptional Shipper</span>
+            </div>
+
+            <!-- Variant 1: metrics live inside the beige bio card -->
+            <div class="divider metrics-inline-divider"></div>
+            <div class="metrics metrics--stack metrics--inline">
+              <div class="metric">
+                <span class="metric__label">Message Response Rate (24 hr)</span>
+                <span class="metric__value">100%</span>
+                <div class="bar"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                <div class="metric__note">
+                  <img src="assets/check.svg" alt="" />
+                  <span>You respond to customers quickly!</span>
+                </div>
+              </div>
+              <div class="metric">
+                <span class="metric__label">Offer &amp; Order Response Rate</span>
+                <span class="metric__value">86.4%</span>
+                <div class="bar bar--bordered"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+                <div class="metric__note">
+                  <span>Respond to offers and orders within 24 hours to boost your score.</span>
+                </div>
+              </div>
+              <div class="metric">
+                <span class="metric__label">Inventory Not Available (INA) Rate</span>
+                <span class="metric__value">6.4%<span class="sub">(2 Listings)</span></span>
+                <div class="bar bar--bordered"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+                <div class="metric__note">
+                  <span>Take unavailable items off of platform before buyers find them</span>
+                </div>
+              </div>
+              <div class="metric">
+                <span class="metric__label">Sales</span>
+                <span class="metric__value">$1,500<span class="sub">(4 Orders)</span></span>
+                <div class="bar"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                <div class="metric__note">
+                  <img src="assets/check.svg" alt="" />
+                  <span>You&rsquo;ve met your sales target!</span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Seller performance metrics — separate section (Variants 2 / 3a / 3b / 3c) -->
+          <section class="metrics-card" id="metricsCard">
+            <div class="metrics metrics--stack">
+              <div class="metric">
+                <span class="metric__label">Message Response Rate (24 hr)</span>
+                <span class="metric__value">100%</span>
+                <div class="bar"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                <div class="metric__note">
+                  <img src="assets/check.svg" alt="" />
+                  <span>You respond to customers quickly!</span>
+                </div>
+              </div>
+
+              <div class="metric">
+                <span class="metric__label">Offer &amp; Order Response Rate</span>
+                <span class="metric__value">86.4%</span>
+                <div class="bar bar--bordered"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+                <div class="metric__note">
+                  <span>Respond to offers and orders within 24 hours to boost your score.</span>
+                </div>
+              </div>
+
+              <div class="metric">
+                <span class="metric__label">Inventory Not Available (INA) Rate</span>
+                <span class="metric__value">6.4%<span class="sub">(2 Listings)</span></span>
+                <div class="bar bar--bordered"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+                <div class="metric__note">
+                  <span>Take unavailable items off of platform before buyers find them</span>
+                </div>
+              </div>
+
+              <div class="metric">
+                <span class="metric__label">Sales</span>
+                <span class="metric__value">$1,500<span class="sub">(4 Orders)</span></span>
+                <div class="bar"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                <div class="metric__note">
+                  <img src="assets/check.svg" alt="" />
+                  <span>You&rsquo;ve met your sales target!</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3a · Tiles -->
+            <div class="metrics-grid metrics--tiles">
+              <div class="mtile tip" data-tip="You respond to customers quickly!">
+                <div class="mtile__head">
+                  <span class="mtile__label">Message Response</span>
+                  <img class="mtile__status" src="assets/check.svg" alt="On track" />
+                </div>
+                <span class="mtile__value">100%</span>
+                <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+              </div>
+              <div class="mtile tip" data-tip="Respond to offers and orders within 24 hours to boost your score.">
+                <div class="mtile__head">
+                  <span class="mtile__label">Offer &amp; Order Rate</span>
+                  <img class="mtile__status" src="assets/alert.svg" alt="Needs attention" />
+                </div>
+                <span class="mtile__value">86.4%</span>
+                <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+              </div>
+              <div class="mtile tip" data-tip="Take unavailable items off platform before buyers find them.">
+                <div class="mtile__head">
+                  <span class="mtile__label">INA Rate</span>
+                  <img class="mtile__status" src="assets/alert.svg" alt="Needs attention" />
+                </div>
+                <span class="mtile__value">6.4% <span class="mtile__sub">· 2 listings</span></span>
+                <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+              </div>
+              <div class="mtile tip" data-tip="You&rsquo;ve met your sales target!">
+                <div class="mtile__head">
+                  <span class="mtile__label">Sales</span>
+                  <img class="mtile__status" src="assets/check.svg" alt="On track" />
+                </div>
+                <span class="mtile__value">$1,500 <span class="mtile__sub">· 4 orders</span></span>
+                <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+              </div>
+            </div>
+
+            <!-- 3b · Rings -->
+            <div class="metrics-grid metrics--rings">
+              <div class="mring tip" data-tip="You respond to customers quickly!">
+                <svg class="ring" viewBox="0 0 60 60" width="60" height="60">
+                  <circle class="ring__track" cx="30" cy="30" r="26" />
+                  <circle class="ring__fill ring__fill--green" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="0" transform="rotate(-90 30 30)" />
+                  <text class="ring__value" x="30" y="30">100%</text>
+                </svg>
+                <span class="mring__label">Message Response</span>
+              </div>
+              <div class="mring tip" data-tip="Respond to offers and orders within 24 hours to boost your score.">
+                <svg class="ring" viewBox="0 0 60 60" width="60" height="60">
+                  <circle class="ring__track" cx="30" cy="30" r="26" />
+                  <circle class="ring__fill ring__fill--orange" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="22.2" transform="rotate(-90 30 30)" />
+                  <text class="ring__value" x="30" y="30">86.4%</text>
+                </svg>
+                <span class="mring__label">Offer &amp; Order Rate</span>
+              </div>
+              <div class="mring tip" data-tip="Take unavailable items off platform before buyers find them.">
+                <svg class="ring" viewBox="0 0 60 60" width="60" height="60">
+                  <circle class="ring__track" cx="30" cy="30" r="26" />
+                  <circle class="ring__fill ring__fill--orange" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="152.9" transform="rotate(-90 30 30)" />
+                  <text class="ring__value" x="30" y="30">6.4%</text>
+                </svg>
+                <span class="mring__label">INA Rate · 2 listings</span>
+              </div>
+              <div class="mring tip" data-tip="You&rsquo;ve met your sales target!">
+                <svg class="ring" viewBox="0 0 60 60" width="60" height="60">
+                  <circle class="ring__track" cx="30" cy="30" r="26" />
+                  <circle class="ring__fill ring__fill--green" cx="30" cy="30" r="26" stroke-dasharray="163.36" stroke-dashoffset="0" transform="rotate(-90 30 30)" />
+                  <text class="ring__value" x="30" y="30">$1,500</text>
+                </svg>
+                <span class="mring__label">Sales · 4 orders</span>
+              </div>
+            </div>
+
+            <!-- 3c · Accent -->
+            <div class="metrics-grid metrics--accent">
+              <div class="macc macc--good">
+                <span class="macc__label">Message Response</span>
+                <span class="macc__value">100%</span>
+                <span class="macc__status macc__status--good">On track</span>
+              </div>
+              <div class="macc macc--warn">
+                <span class="macc__label">Offer &amp; Order Rate</span>
+                <span class="macc__value">86.4%</span>
+                <span class="macc__status macc__status--warn">Improve</span>
+              </div>
+              <div class="macc macc--warn">
+                <span class="macc__label">INA Rate</span>
+                <span class="macc__value">6.4% <span class="macc__sub">· 2 listings</span></span>
+                <span class="macc__status macc__status--warn">Needs review</span>
+              </div>
+              <div class="macc macc--good">
+                <span class="macc__label">Sales</span>
+                <span class="macc__value">$1,500 <span class="macc__sub">· 4 orders</span></span>
+                <span class="macc__status macc__status--good">Goal met</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Top Viewed Listings -->
+          <section class="tvl">
+            <div class="tvl__head">
+              <h2 class="section-title">Top Viewed Listings (30 Days)</h2>
+              <a class="link" href="#">View Analytics</a>
+            </div>
+            <div class="tvl__box">
+              <div class="tvl__grid">
+                <div class="tvl__item">
+                  <img src="assets/tvl1-console.jpg" alt="Brass & marble console table" />
+                  <span class="tvl__title">Brass &amp; Marble Console</span>
+                  <span class="tvl__views"><strong>1,842</strong> views</span>
+                  <span class="tvl__saves">96 saves</span>
+                </div>
+                <div class="tvl__item">
+                  <img src="assets/tvl3-fornasetti-lamp.jpg" alt="Fornasetti table lamp" />
+                  <span class="tvl__title">Fornasetti Table Lamp</span>
+                  <span class="tvl__views"><strong>1,433</strong> views</span>
+                  <span class="tvl__saves">71 saves</span>
+                </div>
+                <div class="tvl__item">
+                  <img src="assets/tvl6-delft-vase.jpg" alt="Delft blue tulip vase" />
+                  <span class="tvl__title">Delft Tulip Vase</span>
+                  <span class="tvl__views"><strong>1,208</strong> views</span>
+                  <span class="tvl__saves">64 saves</span>
+                </div>
+                <div class="tvl__item">
+                  <img src="assets/tvl2-console-pink.jpg" alt="Pink marble console table" />
+                  <span class="tvl__title">Pink Marble Console</span>
+                  <span class="tvl__views"><strong>987</strong> views</span>
+                  <span class="tvl__saves">43 saves</span>
+                </div>
+                <div class="tvl__item">
+                  <img src="assets/tvl4-mahogany-lamp.jpg" alt="Mahogany table lamp" />
+                  <span class="tvl__title">Mahogany Table Lamp</span>
+                  <span class="tvl__views"><strong>812</strong> views</span>
+                  <span class="tvl__saves">35 saves</span>
+                </div>
+                <div class="tvl__item">
+                  <img src="assets/tvl5-perfume.jpg" alt="Art Deco crystal perfume bottle" />
+                  <span class="tvl__title">Crystal Perfume Bottle</span>
+                  <span class="tvl__views"><strong>644</strong> views</span>
+                  <span class="tvl__saves">27 saves</span>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <!-- ───  Right column  ─── -->
+        <div class="col-right">
+          <!-- Action Required -->
+          <section>
+            <h2 class="section-title" style="margin-bottom:9px;">Action Required (7)</h2>
+            <div class="action-card">
+              <!-- Row 1 -->
+              <div class="action-row">
+                <div class="action-row__main">
+                  <img class="action-thumb" src="assets/item1-chairs.jpg" alt="Milo Baughman lounge chair" />
+                  <div class="action-text">
+                    <div class="action-meta">
+                      <span class="eyebrow">Message</span>
+                      <span class="meta-dot"></span>
+                      <span class="timestamp">12 minutes ago</span>
+                    </div>
+                    <span class="action-headline">Hi! Is the pair still available, and would you ship to London?</span>
+                    <span class="action-item-title">Pair of Milo Baughman Lounge Chairs in Ivory Bouclé, USA, 1970s</span>
+                  </div>
+                </div>
+                <div class="action-cta"><span>Respond</span><img src="assets/chevron.svg" alt="" /></div>
+              </div>
+
+              <!-- Row 2 -->
+              <div class="action-row">
+                <div class="action-row__main">
+                  <img class="action-thumb" src="assets/item2-chandelier.jpg" alt="Murano glass chandelier" />
+                  <div class="action-text">
+                    <div class="action-meta">
+                      <span class="eyebrow">Message</span>
+                      <span class="trade-pill">Trade</span>
+                      <span class="meta-dot"></span>
+                      <span class="timestamp">1 hour ago</span>
+                    </div>
+                    <span class="action-headline">Buyer Request Included</span>
+                    <span class="action-sub">Hello — my client is furnishing a villa and is interested in three. Any trade&hellip;</span>
+                    <span class="action-item-title">Murano Glass Chandelier Attributed to Barovier &amp; Toso, Italy, 1960</span>
+                  </div>
+                </div>
+                <div class="action-cta"><span>Respond</span><img src="assets/chevron.svg" alt="" /></div>
+              </div>
+
+              <!-- Row 3 -->
+              <div class="action-row">
+                <div class="action-row__main">
+                  <img class="action-thumb" src="assets/item3-mirror.jpg" alt="Louis XVI giltwood mirror" />
+                  <div class="action-text">
+                    <div class="action-meta">
+                      <span class="eyebrow">Counter Offer Received</span>
+                      <span class="meta-dot"></span>
+                      <span class="timestamp">4 hours ago</span>
+                    </div>
+                    <span class="action-headline">Offer Price: $2,975 | 22% off<span class="muted">Net Price: $3,810</span></span>
+                    <span class="action-expire">Expires in 5 days</span>
+                    <span class="action-item-title">Antique Louis XVI Giltwood Mirror, France, 19th Century</span>
+                  </div>
+                </div>
+                <div class="action-cta"><span>Review</span><img src="assets/chevron.svg" alt="" /></div>
+              </div>
+
+              <!-- Row 4 -->
+              <div class="action-row">
+                <div class="action-row__main">
+                  <img class="action-thumb" src="assets/item4-rug.jpg" alt="Antique Persian rug" />
+                  <div class="action-text">
+                    <div class="action-meta">
+                      <span class="eyebrow">Get Shipping Label</span>
+                      <span class="meta-dot"></span>
+                      <span class="timestamp">9 hours ago</span>
+                    </div>
+                    <span class="action-headline">Ship by Friday, July 3, 2026</span>
+                    <span class="action-item-title">Antique Persian Sarouk Rug, Hand-Knotted Wool, 9 ft &times; 12 ft</span>
+                  </div>
+                </div>
+                <div class="action-cta"><span>Manage</span><img src="assets/chevron.svg" alt="" /></div>
+              </div>
+
+              <!-- Row 5 -->
+              <div class="action-row">
+                <div class="action-row__main">
+                  <img class="action-thumb" src="assets/item5-sideboard.jpg" alt="Art Deco Macassar ebony sideboard" />
+                  <div class="action-text">
+                    <div class="action-meta">
+                      <span class="eyebrow">Message</span>
+                      <span class="trade-pill">Trade</span>
+                      <span class="meta-dot"></span>
+                      <span class="timestamp">1 day ago</span>
+                    </div>
+                    <span class="action-headline">Buyer Request Included</span>
+                    <span class="action-sub">Perfect, thank you — I&rsquo;ll confirm with my client and circle back tomorrow.</span>
+                    <span class="action-item-title">Art Deco Macassar Ebony Sideboard, France, circa 1930</span>
+                  </div>
+                </div>
+                <div class="action-cta"><span>Respond</span><img src="assets/chevron.svg" alt="" /></div>
+              </div>
+
+              <!-- See more -->
+              <div class="see-more">
+                <span>See More Actions</span>
+                <img src="assets/plus.svg" alt="" />
+              </div>
+            </div>
+          </section>
+
+          <!-- News -->
+          <section class="news">
+            <h2 class="section-title">News</h2>
+            <div class="news__list">
+              <article class="news__item">
+                <span class="news__date">May 3, 2022</span>
+                <span class="news__title">Reduced commission on heritage brands</span>
+                <p class="news__body">We&rsquo;re excited to announce a new commission promotion for select heritage brands. This is a fantastic opportunity to boost your sales and attract more buyers. Don&rsquo;t miss out on this chance to enhance your listings and maximize your earnings!</p>
+              </article>
+              <article class="news__item">
+                <span class="news__date">May 3, 2022</span>
+                <span class="news__title">Schedule Your Pieces for Design Lover&rsquo;s Sale</span>
+                <p class="news__body">Schedule your pieces for our upcoming Design Lover&rsquo;s Sale and select May 11th as the start date now to drive additional buyers to your listings.</p>
+              </article>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ────────────  Prototype variant switcher  ──────────── -->
+  <div class="proto" id="proto">
+    <div class="proto__popover" id="protoPopover" role="menu" aria-hidden="true">
+      <div class="proto__heading">Prototype variant</div>
+      <button class="proto__option proto__option--active" data-variant="1" role="menuitemradio" aria-checked="true">
+        <span class="proto__check" aria-hidden="true"></span>
+        <span class="proto__text"><strong>Variant 1</strong><small>Metrics in bio card (original)</small></span>
+      </button>
+      <button class="proto__option" data-variant="2" role="menuitemradio" aria-checked="false">
+        <span class="proto__check" aria-hidden="true"></span>
+        <span class="proto__text"><strong>Variant 2</strong><small>Metrics in grey section</small></span>
+      </button>
+      <div class="proto__group">Compact metrics · 2×2 grid</div>
+      <button class="proto__option" data-variant="3a" role="menuitemradio" aria-checked="false">
+        <span class="proto__check" aria-hidden="true"></span>
+        <span class="proto__text"><strong>Variant 3a</strong><small>Tiles + status icon</small></span>
+      </button>
+      <button class="proto__option" data-variant="3b" role="menuitemradio" aria-checked="false">
+        <span class="proto__check" aria-hidden="true"></span>
+        <span class="proto__text"><strong>Variant 3b</strong><small>Radial rings</small></span>
+      </button>
+      <button class="proto__option" data-variant="3c" role="menuitemradio" aria-checked="false">
+        <span class="proto__check" aria-hidden="true"></span>
+        <span class="proto__text"><strong>Variant 3c</strong><small>Accent cells</small></span>
+      </button>
+    </div>
+    <button class="proto__fab" id="protoFab" aria-haspopup="menu" aria-expanded="false">
+      <svg class="proto__fab-icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+        <path d="M10 2.5 17 6l-7 3.5L3 6l7-3.5Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+        <path d="M3 10l7 3.5L17 10M3 14l7 3.5L17 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </svg>
+      <span class="proto__fab-label" id="protoLabel">Variant 1</span>
+      <svg class="proto__fab-caret" viewBox="0 0 10 6" width="10" height="6" aria-hidden="true">
+        <path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <script>
+    (function () {
+      // ── Sidebar collapse ──
+      var sidebar = document.getElementById('sidebar');
+      var toggle = document.getElementById('navToggle');
+      if (location.hash === '#collapsed') {
+        sidebar.classList.add('sidebar--collapsed');
+        toggle.setAttribute('aria-expanded', 'false');
+      }
+      toggle.addEventListener('click', function () {
+        var collapsed = sidebar.classList.toggle('sidebar--collapsed');
+        toggle.setAttribute('aria-expanded', String(!collapsed));
+      });
+
+      // ── Prototype variant switcher ──
+      var proto = document.getElementById('proto');
+      var fab = document.getElementById('protoFab');
+      var popover = document.getElementById('protoPopover');
+      var label = document.getElementById('protoLabel');
+      var options = popover.querySelectorAll('.proto__option');
+      var main = document.getElementById('main');
+
+      function openMenu(open) {
+        proto.classList.toggle('proto--open', open);
+        fab.setAttribute('aria-expanded', String(open));
+        popover.setAttribute('aria-hidden', String(!open));
+      }
+
+      function setVariant(opt) {
+        if (!opt) return;
+        // A single state attribute on <main> drives metrics placement + rendering (see CSS)
+        main.dataset.variant = opt.dataset.variant;
+        options.forEach(function (o) {
+          var active = o === opt;
+          o.classList.toggle('proto__option--active', active);
+          o.setAttribute('aria-checked', String(active));
+        });
+        label.textContent = 'Variant ' + opt.dataset.variant;
+      }
+
+      fab.addEventListener('click', function (e) {
+        e.stopPropagation();
+        openMenu(!proto.classList.contains('proto--open'));
+      });
+      options.forEach(function (o) {
+        o.addEventListener('click', function () {
+          setVariant(o);
+          openMenu(false);
+        });
+      });
+      // Close on outside click / Escape
+      document.addEventListener('click', function (e) {
+        if (!proto.contains(e.target)) openMenu(false);
+      });
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') openMenu(false);
+      });
+
+      // Deep-link a variant, e.g. #v2, #3a, #3b, #3c
+      var hv = location.hash.slice(1);
+      if (hv === 'v2') hv = '2';
+      if (hv) setVariant(popover.querySelector('.proto__option[data-variant="' + hv + '"]'));
+    })();
+  </script>
+</body>
+</html>
