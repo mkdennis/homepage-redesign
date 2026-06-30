@@ -370,9 +370,9 @@ img { display: block; }
 .badge img { width: 12px; height: auto; }
 
 /* Metrics. Placement + rendering are driven by main[data-variant] (see below).
-   Grey #F3F3F3 card treatment applies only to Variant 3 (stacked in grey section);
-   compact grids (Variants 1/4/5) sit on white with each metric outlined. */
-.main[data-variant="3"] .metrics-card {
+   Grey #F3F3F3 card treatment applies only to Variant 4 (stacked in grey section);
+   compact grids (tiles V2, rings V5) sit on white with each metric outlined. */
+.main[data-variant="4"] .metrics-card {
   background: var(--moonstone); /* #F3F3F3 */
   border-radius: 5px;
   padding: 27px;
@@ -694,22 +694,40 @@ img { display: block; }
 .proto__text small { font-size: 12px; color: var(--text-secondary); }
 
 /* ───────────  Variant-driven metrics placement & rendering  ─────────── */
-/* Variant 2: metrics live INSIDE the beige bio card */
+/* Variants 1 & 3: metrics live INSIDE the beige bio card */
 .welcome .metrics--inline,
+.welcome .metrics--inline-tiles,
 .welcome .metrics-inline-divider { display: none; }
-.main[data-variant="2"] .welcome .metrics--inline { display: flex; }
-.main[data-variant="2"] .welcome .metrics-inline-divider { display: block; }
-/* …and the separate section is hidden in Variant 2 */
-.main[data-variant="2"] .metrics-card { display: none; }
+.main[data-variant="3"] .welcome .metrics--inline { display: flex; }
+.main[data-variant="3"] .welcome .metrics-inline-divider { display: block; }
+/* …and the separate section is hidden in Variants 1 & 3 */
+.main[data-variant="1"] .metrics-card,
+.main[data-variant="3"] .metrics-card { display: none; }
 
-/* Variants 1 / 3 / 4 / 5: metrics live in the separate section below the card.
+/* Variant 1 (default) is a trimmed bio card: drop the info lines and badges so the
+   metrics rise up under the Gold Seller tier, rendered as the 2×2 tile grid. */
+.main[data-variant="1"] .welcome .info-lines,
+.main[data-variant="1"] .welcome .badges { display: none; }
+.main[data-variant="1"] .welcome .metrics--inline-tiles { display: grid; column-gap: 24px; row-gap: 16px; }
+/* V1 tiles blend into the beige bio card — no white fill, no gray outline */
+.main[data-variant="1"] .welcome .mtile {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+/* Darker metric titles + an orange stroke around the incomplete (orange) bars */
+.main[data-variant="1"] .welcome .mtile__label { color: var(--text-primary); }
+.main[data-variant="1"] .welcome .bar:has(.bar__fill--orange) {
+  border: 2px solid var(--tangerine-brand);
+}
+
+/* Variants 2 / 4 / 5: metrics live in the separate section below the card.
    Only the rendering matching the active variant is shown. */
 .metrics-card > .metrics,
 .metrics-card > .metrics-grid { display: none; }
-.main[data-variant="3"] .metrics-card .metrics--stack  { display: flex; }
-.main[data-variant="1"] .metrics-card .metrics--tiles  { display: grid; }
-.main[data-variant="4"] .metrics-card .metrics--rings  { display: grid; }
-.main[data-variant="5"] .metrics-card .metrics--accent { display: grid; }
+.main[data-variant="4"] .metrics-card .metrics--stack  { display: flex; }
+.main[data-variant="2"] .metrics-card .metrics--tiles  { display: grid; }
+.main[data-variant="5"] .metrics-card .metrics--rings  { display: grid; }
 
 .metrics-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
 
@@ -738,7 +756,7 @@ img { display: block; }
   pointer-events: none;
 }
 
-/* Variant 1 · Tiles */
+/* Variant 2 · Tiles */
 .mtile {
   background: #fff;
   border: 1px solid var(--border-primary);
@@ -754,7 +772,7 @@ img { display: block; }
 .mtile__value { font-size: 20px; font-weight: 600; line-height: 1.1; }
 .mtile__sub { font-size: 12px; font-weight: 300; color: var(--text-secondary); }
 
-/* Variant 4 · Rings */
+/* Variant 5 · Rings */
 .mring {
   background: #fff;
   border: 1px solid var(--border-primary);
@@ -773,26 +791,6 @@ img { display: block; }
 .ring__fill--orange { stroke: var(--tangerine-500); }
 .ring__value { font-size: 12px; font-weight: 600; fill: var(--text-primary); text-anchor: middle; dominant-baseline: central; }
 .mring__label { font-size: 12px; font-weight: 300; color: var(--text-secondary); text-align: center; line-height: 1.3; }
-
-/* Variant 5 · Accent cells */
-.macc {
-  background: #fff;
-  border-radius: 8px;
-  padding: 14px;
-  border: 1px solid var(--border-primary);
-  border-left-width: 4px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-.macc--good { border-left-color: var(--green-800); }
-.macc--warn { border-left-color: var(--tangerine-500); }
-.macc__label { font-size: 13px; font-weight: 300; color: var(--text-secondary); }
-.macc__value { font-size: 20px; font-weight: 600; line-height: 1.1; }
-.macc__sub { font-size: 12px; font-weight: 300; color: var(--text-secondary); }
-.macc__status { font-size: 12px; font-weight: 600; margin-top: 2px; }
-.macc__status--good { color: var(--green-800); }
-.macc__status--warn { color: var(--tangerine-500); }
 
 /* Switcher group divider */
 .proto__group {
@@ -833,7 +831,7 @@ img { display: block; }
   /* Reclaim the generous desktop spacing now that the list runs edge-to-edge */
   .action-row { padding: 16px 20px; }
   .action-row__main { gap: 18px; }
-  .main[data-variant="3"] .metrics-card { padding: 20px; }
+  .main[data-variant="4"] .metrics-card { padding: 20px; }
 }
 
 /* Mobile: off-canvas sidebar + tighter spacing */
