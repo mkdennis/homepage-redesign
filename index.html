@@ -163,7 +163,7 @@
               <span class="badge"><img src="assets/badge_ship.svg" alt="" />Exceptional Shipper</span>
             </div>
 
-            <!-- Variant 1: metrics live inside the beige bio card -->
+            <!-- Variant 3: metrics live inside the beige bio card (stacked) -->
             <div class="divider metrics-inline-divider"></div>
             <div class="metrics metrics--stack metrics--inline">
               <div class="metric">
@@ -201,9 +201,45 @@
                 </div>
               </div>
             </div>
+
+            <!-- Variant 1: trimmed bio card — 2×2 tile grid raised under the Gold Seller tier -->
+            <div class="metrics-grid metrics--inline-tiles">
+              <div class="mtile tip" data-tip="You respond to customers quickly!">
+                <div class="mtile__head">
+                  <span class="mtile__label">Message Response</span>
+                  <img class="mtile__status" src="assets/check.svg" alt="On track" />
+                </div>
+                <span class="mtile__value">100%</span>
+                <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+              </div>
+              <div class="mtile tip" data-tip="Respond to offers and orders within 24 hours to boost your score.">
+                <div class="mtile__head">
+                  <span class="mtile__label">Offer &amp; Order Rate</span>
+                  <img class="mtile__status" src="assets/alert.svg" alt="Needs attention" />
+                </div>
+                <span class="mtile__value">86.4%</span>
+                <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+              </div>
+              <div class="mtile tip" data-tip="Take unavailable items off platform before buyers find them.">
+                <div class="mtile__head">
+                  <span class="mtile__label">INA Rate</span>
+                  <img class="mtile__status" src="assets/alert.svg" alt="Needs attention" />
+                </div>
+                <span class="mtile__value">6.4% <span class="mtile__sub">· 2 listings</span></span>
+                <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+              </div>
+              <div class="mtile tip" data-tip="You&rsquo;ve met your sales target!">
+                <div class="mtile__head">
+                  <span class="mtile__label">Sales</span>
+                  <img class="mtile__status" src="assets/check.svg" alt="On track" />
+                </div>
+                <span class="mtile__value">$1,500 <span class="mtile__sub">· 4 orders</span></span>
+                <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+              </div>
+            </div>
           </section>
 
-          <!-- Seller performance metrics — separate section (Variants 1 / 3 / 4 / 5) -->
+          <!-- Seller performance metrics — separate section (Variants 2 / 4 / 5) -->
           <section class="metrics-card" id="metricsCard">
             <div class="metrics metrics--stack">
               <div class="metric">
@@ -245,7 +281,7 @@
               </div>
             </div>
 
-            <!-- Variant 1 · Tiles -->
+            <!-- Variant 2 · Tiles -->
             <div class="metrics-grid metrics--tiles">
               <div class="mtile tip" data-tip="You respond to customers quickly!">
                 <div class="mtile__head">
@@ -281,7 +317,7 @@
               </div>
             </div>
 
-            <!-- Variant 4 · Rings -->
+            <!-- Variant 5 · Rings -->
             <div class="metrics-grid metrics--rings">
               <div class="mring tip" data-tip="You respond to customers quickly!">
                 <svg class="ring" viewBox="0 0 60 60" width="60" height="60">
@@ -317,29 +353,6 @@
               </div>
             </div>
 
-            <!-- Variant 5 · Accent -->
-            <div class="metrics-grid metrics--accent">
-              <div class="macc macc--good">
-                <span class="macc__label">Message Response</span>
-                <span class="macc__value">100%</span>
-                <span class="macc__status macc__status--good">On track</span>
-              </div>
-              <div class="macc macc--warn">
-                <span class="macc__label">Offer &amp; Order Rate</span>
-                <span class="macc__value">86.4%</span>
-                <span class="macc__status macc__status--warn">Improve</span>
-              </div>
-              <div class="macc macc--warn">
-                <span class="macc__label">INA Rate</span>
-                <span class="macc__value">6.4% <span class="macc__sub">· 2 listings</span></span>
-                <span class="macc__status macc__status--warn">Needs review</span>
-              </div>
-              <div class="macc macc--good">
-                <span class="macc__label">Sales</span>
-                <span class="macc__value">$1,500 <span class="macc__sub">· 4 orders</span></span>
-                <span class="macc__status macc__status--good">Goal met</span>
-              </div>
-            </div>
           </section>
 
           <!-- Top Viewed Listings -->
@@ -593,23 +606,23 @@
       <div class="proto__heading">Prototype variant</div>
       <button class="proto__option proto__option--active" data-variant="1" role="menuitemradio" aria-checked="true">
         <span class="proto__check" aria-hidden="true"></span>
-        <span class="proto__text"><strong>Variant 1</strong><small>Tiles + status icon</small></span>
+        <span class="proto__text"><strong>Variant 1</strong><small>Trimmed bio card, metrics raised</small></span>
       </button>
       <button class="proto__option" data-variant="2" role="menuitemradio" aria-checked="false">
         <span class="proto__check" aria-hidden="true"></span>
-        <span class="proto__text"><strong>Variant 2</strong><small>Metrics in bio card (original)</small></span>
+        <span class="proto__text"><strong>Variant 2</strong><small>Tiles + status icon</small></span>
       </button>
       <button class="proto__option" data-variant="3" role="menuitemradio" aria-checked="false">
         <span class="proto__check" aria-hidden="true"></span>
-        <span class="proto__text"><strong>Variant 3</strong><small>Metrics in grey section</small></span>
+        <span class="proto__text"><strong>Variant 3</strong><small>Metrics in bio card (original)</small></span>
       </button>
       <button class="proto__option" data-variant="4" role="menuitemradio" aria-checked="false">
         <span class="proto__check" aria-hidden="true"></span>
-        <span class="proto__text"><strong>Variant 4</strong><small>Radial rings</small></span>
+        <span class="proto__text"><strong>Variant 4</strong><small>Metrics in grey section</small></span>
       </button>
       <button class="proto__option" data-variant="5" role="menuitemradio" aria-checked="false">
         <span class="proto__check" aria-hidden="true"></span>
-        <span class="proto__text"><strong>Variant 5</strong><small>Accent cells</small></span>
+        <span class="proto__text"><strong>Variant 5</strong><small>Radial rings</small></span>
       </button>
     </div>
     <button class="proto__fab" id="protoFab" aria-haspopup="menu" aria-expanded="false">
@@ -713,7 +726,7 @@
 
       // Deep-link a variant, e.g. #1 … #5. Legacy hashes remapped after renumber.
       var hv = location.hash.slice(1);
-      var legacy = { v2: '3', '3a': '1', '3b': '4', '3c': '5' };
+      var legacy = { v2: '4', '3a': '2', '3b': '5' };
       if (legacy[hv]) hv = legacy[hv];
       if (hv) setVariant(popover.querySelector('.proto__option[data-variant="' + hv + '"]'));
     })();
