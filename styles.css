@@ -66,6 +66,7 @@ img { display: block; }
 .sidebar__top {
   display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 12px;
   padding: 18px 18px 18px 16px;
   height: 60px;
@@ -274,6 +275,16 @@ img { display: block; }
   letter-spacing: -0.5px;
   color: #000;
 }
+.topbar__left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.topbar__menu {
+  display: none; /* shown only on mobile */
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 4px;
+  cursor: pointer;
+}
 .help { display: flex; flex-direction: column; align-items: center; padding: 0 10px; }
 .help img { width: 20px; height: 20px; }
 .help span { font-weight: 600; font-size: 14px; line-height: 1.5; }
@@ -323,6 +334,7 @@ img { display: block; }
   height: 81px;
   border-radius: 50%;
   object-fit: cover;
+  object-position: center 42%; /* lift the crop toward the two sellers' faces */
   flex-shrink: 0;
 }
 .rating-sales { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
@@ -358,9 +370,9 @@ img { display: block; }
 .badge img { width: 12px; height: auto; }
 
 /* Metrics. Placement + rendering are driven by main[data-variant] (see below).
-   Grey #F3F3F3 card treatment applies only to Variant 2 (stacked in grey section);
-   compact grids (3a/3b/3c) sit on white with each metric outlined. */
-.main[data-variant="2"] .metrics-card {
+   Grey #F3F3F3 card treatment applies only to Variant 3 (stacked in grey section);
+   compact grids (Variants 1/4/5) sit on white with each metric outlined. */
+.main[data-variant="3"] .metrics-card {
   background: var(--moonstone); /* #F3F3F3 */
   border-radius: 5px;
   padding: 27px;
@@ -400,6 +412,7 @@ img { display: block; }
 .link { color: var(--seller-primary); font-weight: 300; font-size: 14px; }
 .tvl__box {
   border: 1px solid var(--border-primary);
+  border-radius: 5px;
   padding: 18px;
 }
 .tvl__grid {
@@ -505,16 +518,24 @@ img { display: block; }
 /* chevron.svg is an up-caret (14×6.5); rotate 90° CW so it points right */
 .action-cta img { width: 13px; height: auto; transform: rotate(90deg); }
 
+/* Extra actions are hidden until the card is expanded */
+.action-row--extra { display: none; }
+.action-card--expanded .action-row--extra { display: flex; }
+
 .see-more {
+  width: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
   padding: 9px;
+  border: none;
   border-top: 1px solid var(--border-primary);
+  background: none;
+  font-family: inherit;
   cursor: pointer;
 }
-.see-more span {
+.see-more__label {
   color: var(--seller-primary);
   font-weight: 300;
   font-size: 12px;
@@ -522,7 +543,9 @@ img { display: block; }
   letter-spacing: 1px;
   text-transform: uppercase;
 }
-.see-more img { width: 8px; height: 8px; }
+.see-more__icon { width: 8px; height: 8px; transition: transform 0.2s ease; }
+/* Rotate the plus 45° into an ✕ when expanded */
+.action-card--expanded .see-more__icon { transform: rotate(45deg); }
 
 /* ─────────────────────────────  News  ───────────────────────────── */
 .news { display: flex; flex-direction: column; gap: 9px; }
@@ -535,6 +558,8 @@ img { display: block; }
   gap: 9px;
 }
 .news__item + .news__item { border-top: none; }
+.news__item:first-child { border-top-left-radius: 5px; border-top-right-radius: 5px; }
+.news__item:last-child { border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
 .news__date { font-weight: 300; font-size: 12px; line-height: 1.5; letter-spacing: 1px; text-transform: uppercase; }
 .news__title { font-weight: 600; font-size: 14px; line-height: 1.5; }
 .news__body { font-weight: 300; font-size: 14px; line-height: 1.5; }
@@ -669,22 +694,22 @@ img { display: block; }
 .proto__text small { font-size: 12px; color: var(--text-secondary); }
 
 /* ───────────  Variant-driven metrics placement & rendering  ─────────── */
-/* Variant 1: metrics live INSIDE the beige bio card */
+/* Variant 2: metrics live INSIDE the beige bio card */
 .welcome .metrics--inline,
 .welcome .metrics-inline-divider { display: none; }
-.main[data-variant="1"] .welcome .metrics--inline { display: flex; }
-.main[data-variant="1"] .welcome .metrics-inline-divider { display: block; }
-/* …and the separate section is hidden in Variant 1 */
-.main[data-variant="1"] .metrics-card { display: none; }
+.main[data-variant="2"] .welcome .metrics--inline { display: flex; }
+.main[data-variant="2"] .welcome .metrics-inline-divider { display: block; }
+/* …and the separate section is hidden in Variant 2 */
+.main[data-variant="2"] .metrics-card { display: none; }
 
-/* Variants 2 / 3a / 3b / 3c: metrics live in the separate section below the card.
+/* Variants 1 / 3 / 4 / 5: metrics live in the separate section below the card.
    Only the rendering matching the active variant is shown. */
 .metrics-card > .metrics,
 .metrics-card > .metrics-grid { display: none; }
-.main[data-variant="2"]  .metrics-card .metrics--stack  { display: flex; }
-.main[data-variant="3a"] .metrics-card .metrics--tiles  { display: grid; }
-.main[data-variant="3b"] .metrics-card .metrics--rings  { display: grid; }
-.main[data-variant="3c"] .metrics-card .metrics--accent { display: grid; }
+.main[data-variant="3"] .metrics-card .metrics--stack  { display: flex; }
+.main[data-variant="1"] .metrics-card .metrics--tiles  { display: grid; }
+.main[data-variant="4"] .metrics-card .metrics--rings  { display: grid; }
+.main[data-variant="5"] .metrics-card .metrics--accent { display: grid; }
 
 .metrics-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
 
@@ -713,7 +738,7 @@ img { display: block; }
   pointer-events: none;
 }
 
-/* 3a · Tiles */
+/* Variant 1 · Tiles */
 .mtile {
   background: #fff;
   border: 1px solid var(--border-primary);
@@ -729,7 +754,7 @@ img { display: block; }
 .mtile__value { font-size: 20px; font-weight: 600; line-height: 1.1; }
 .mtile__sub { font-size: 12px; font-weight: 300; color: var(--text-secondary); }
 
-/* 3b · Rings */
+/* Variant 4 · Rings */
 .mring {
   background: #fff;
   border: 1px solid var(--border-primary);
@@ -749,7 +774,7 @@ img { display: block; }
 .ring__value { font-size: 12px; font-weight: 600; fill: var(--text-primary); text-anchor: middle; dominant-baseline: central; }
 .mring__label { font-size: 12px; font-weight: 300; color: var(--text-secondary); text-align: center; line-height: 1.3; }
 
-/* 3c · Accent cells */
+/* Variant 5 · Accent cells */
 .macc {
   background: #fff;
   border-radius: 8px;
@@ -779,4 +804,76 @@ img { display: block; }
   padding: 10px 10px 4px;
   margin-top: 4px;
   border-top: 1px solid var(--border-primary);
+}
+
+/* ─────────────────────────  Responsive / mobile web  ───────────────────────── */
+/* Backdrop behind the off-canvas sidebar (mobile only) */
+.scrim {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+/* Tablet & below: flatten the two columns into one stream and reorder so
+   Action Required sits right under the bio card. `display: contents` hoists each
+   column's sections to be direct flex children of .content, then `order` sequences
+   them: bio card → actions → metrics → top viewed → news. */
+@media (max-width: 980px) {
+  /* align-items: stretch makes every stacked card span the full width */
+  .content { flex-direction: column; align-items: stretch; padding: 18px; gap: 18px; }
+  .col-left,
+  .col-right { display: contents; }
+  .welcome      { order: 1; padding: 20px; }
+  .actions      { order: 2; }
+  .metrics-card { order: 3; }
+  .tvl          { order: 4; }
+  .news         { order: 5; }
+  /* Reclaim the generous desktop spacing now that the list runs edge-to-edge */
+  .action-row { padding: 16px 20px; }
+  .action-row__main { gap: 18px; }
+  .main[data-variant="3"] .metrics-card { padding: 20px; }
+}
+
+/* Mobile: off-canvas sidebar + tighter spacing */
+@media (max-width: 640px) {
+  .app { display: block; max-width: 100%; }
+
+  /* Sidebar slides in from the left over the content */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 60;
+    height: 100vh;
+    width: 253px;
+    transform: translateX(-100%);
+    transition: transform 0.22s ease;
+  }
+  .sidebar.sidebar--open { transform: translateX(0); box-shadow: 2px 0 16px rgba(0, 0, 0, 0.18); }
+  /* The in-rail collapse toggle isn't useful as a drawer — hide it on mobile */
+  .sidebar__top .nav-toggle { display: none; }
+  body.nav-open .scrim { display: block; }
+
+  /* Topbar hamburger replaces the desktop sidebar toggle */
+  .topbar__menu { display: inline-flex; }
+  .topbar { padding: 9px 16px; position: sticky; top: 0; z-index: 40; background: var(--surface); }
+  .topbar h1 { font-size: 20px; }
+
+  .content { padding: 14px; gap: 14px; }
+  .welcome { padding: 18px; gap: 14px; }
+
+  /* Action rows get tighter on small screens */
+  .action-row { padding: 14px 16px; }
+  .action-row__main { gap: 14px; }
+  .action-thumb { width: 56px; height: 56px; }
+  .news__item { padding: 16px 18px; }
+  .tvl__box { padding: 14px; }
+}
+
+/* Very narrow: drop the tiles/grid layouts to a single column */
+@media (max-width: 420px) {
+  .tvl__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .metrics-grid { grid-template-columns: 1fr; }
 }
