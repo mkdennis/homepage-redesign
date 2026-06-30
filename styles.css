@@ -370,13 +370,8 @@ img { display: block; }
 .badge img { width: 12px; height: auto; }
 
 /* Metrics. Placement + rendering are driven by main[data-variant] (see below).
-   Grey #F3F3F3 card treatment applies only to Variant 4 (stacked in grey section);
-   compact grids (tiles V2, rings V5) sit on white with each metric outlined. */
-.main[data-variant="4"] .metrics-card {
-  background: var(--moonstone); /* #F3F3F3 */
-  border-radius: 5px;
-  padding: 27px;
-}
+   Separate-section compact grids (tiles V2, rings V4) sit on white with each
+   metric outlined. */
 .metrics { display: flex; flex-direction: column; gap: 18px; }
 .metric { display: flex; flex-direction: column; gap: 9px; }
 .metric__label { font-weight: 300; font-size: 16px; line-height: 1.5; }
@@ -611,8 +606,13 @@ img { display: block; }
   right: 24px;
   bottom: 24px;
   z-index: 1000;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
   font-family: var(--font-sans);
 }
+/* Each pill + its popover/panel share a positioning context */
+.proto__group { position: relative; }
 
 .proto__fab {
   display: flex;
@@ -633,6 +633,76 @@ img { display: block; }
 .proto__fab-label { font-size: 14px; font-weight: 600; letter-spacing: 0.2px; }
 .proto__fab-caret { color: #fff; opacity: 0.8; transition: transform 0.18s ease; }
 .proto--open .proto__fab-caret { transform: rotate(180deg); }
+
+/* Notes pill: dot appears when the current variant has an authored note */
+.proto__dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tangerine-500);
+  display: none;
+}
+.proto__fab--notes.is-marked .proto__dot { display: block; }
+
+/* Notes panel — read-only annotation card above the Notes pill */
+.notes-panel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% + 10px);
+  width: 280px;
+  max-width: calc(100vw - 48px);
+  background: #fff;
+  border: 1px solid var(--border-primary);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transform-origin: bottom left;
+  pointer-events: none;
+  transition: opacity 0.16s ease, transform 0.16s ease;
+}
+.notes-panel--open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+.notes-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--border-primary);
+}
+.notes-panel__title {
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-primary);
+}
+.notes-panel__close {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border: none;
+  background: none;
+  border-radius: 5px;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+.notes-panel__close:hover { background: var(--moonstone); }
+.notes-panel__body {
+  padding: 12px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  max-height: 300px;
+  overflow: auto;
+}
+.notes-panel__body ul { margin: 0; padding-left: 18px; }
+.notes-panel__body li { margin-bottom: 5px; }
+.notes-panel__body li:last-child { margin-bottom: 0; }
+.notes-panel__body--empty { color: var(--text-secondary); font-style: italic; }
 
 .proto__popover {
   position: absolute;
@@ -721,13 +791,12 @@ img { display: block; }
   border: 2px solid var(--tangerine-brand);
 }
 
-/* Variants 2 / 4 / 5: metrics live in the separate section below the card.
+/* Variants 2 & 4: metrics live in the separate section below the card.
    Only the rendering matching the active variant is shown. */
 .metrics-card > .metrics,
 .metrics-card > .metrics-grid { display: none; }
-.main[data-variant="4"] .metrics-card .metrics--stack  { display: flex; }
 .main[data-variant="2"] .metrics-card .metrics--tiles  { display: grid; }
-.main[data-variant="5"] .metrics-card .metrics--rings  { display: grid; }
+.main[data-variant="4"] .metrics-card .metrics--rings  { display: grid; }
 
 .metrics-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
 
@@ -772,7 +841,7 @@ img { display: block; }
 .mtile__value { font-size: 20px; font-weight: 600; line-height: 1.1; }
 .mtile__sub { font-size: 12px; font-weight: 300; color: var(--text-secondary); }
 
-/* Variant 5 · Rings */
+/* Variant 4 · Rings */
 .mring {
   background: #fff;
   border: 1px solid var(--border-primary);
@@ -792,17 +861,6 @@ img { display: block; }
 .ring__value { font-size: 12px; font-weight: 600; fill: var(--text-primary); text-anchor: middle; dominant-baseline: central; }
 .mring__label { font-size: 12px; font-weight: 300; color: var(--text-secondary); text-align: center; line-height: 1.3; }
 
-/* Switcher group divider */
-.proto__group {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  color: var(--text-tertiary, #888);
-  padding: 10px 10px 4px;
-  margin-top: 4px;
-  border-top: 1px solid var(--border-primary);
-}
 
 /* ─────────────────────────  Responsive / mobile web  ───────────────────────── */
 /* Backdrop behind the off-canvas sidebar (mobile only) */
@@ -831,7 +889,6 @@ img { display: block; }
   /* Reclaim the generous desktop spacing now that the list runs edge-to-edge */
   .action-row { padding: 16px 20px; }
   .action-row__main { gap: 18px; }
-  .main[data-variant="4"] .metrics-card { padding: 20px; }
 }
 
 /* Mobile: off-canvas sidebar + tighter spacing */
