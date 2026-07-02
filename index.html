@@ -168,8 +168,16 @@
             <div class="metrics metrics--stack metrics--inline">
               <div class="metric">
                 <span class="metric__label">Message Response Rate (24 hr)</span>
-                <span class="metric__value">100%</span>
-                <div class="bar"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="metric__value">100%</span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                    <span class="bar__marker" style="left:96%"></span>
+                    <span class="bar-goal" style="left:96%; transform:translateX(-100%)">Goal 100%</span>
+                  </div>
+                </div>
                 <div class="metric__note">
                   <img src="assets/check.svg" alt="" />
                   <span>You respond to customers quickly!</span>
@@ -177,24 +185,48 @@
               </div>
               <div class="metric">
                 <span class="metric__label">Offer &amp; Order Response Rate</span>
-                <span class="metric__value">86.4%</span>
-                <div class="bar bar--bordered"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="metric__value">86.4%</span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar"><div class="bar__fill bar__fill--orange" style="width:86.4%"></div></div>
+                    <span class="bar__marker" style="left:90%"></span>
+                    <span class="bar-goal" style="left:90%">Goal 90%</span>
+                  </div>
+                </div>
                 <div class="metric__note">
                   <span>Respond to offers and orders within 24 hours to boost your score.</span>
                 </div>
               </div>
               <div class="metric">
                 <span class="metric__label">Inventory Not Available (INA) Rate</span>
-                <span class="metric__value">6.4%<span class="sub">(2 Listings)</span></span>
-                <div class="bar bar--bordered"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="metric__value">6.4%<span class="sub">(2 Listings)</span></span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar"><div class="bar__fill bar__fill--orange" style="width:64%"></div></div>
+                    <span class="bar__marker" style="left:50%"></span>
+                    <span class="bar-goal" style="left:50%">Goal &le;5%</span>
+                  </div>
+                </div>
                 <div class="metric__note">
                   <span>Take unavailable items off of platform before buyers find them</span>
                 </div>
               </div>
               <div class="metric">
                 <span class="metric__label">Sales</span>
-                <span class="metric__value">$1,500<span class="sub">(4 Orders)</span></span>
-                <div class="bar"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="metric__value">$1,500<span class="sub">(4 Orders)</span></span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                    <span class="bar__marker" style="left:96%"></span>
+                    <span class="bar-goal" style="left:96%; transform:translateX(-100%)">Goal $1,500</span>
+                  </div>
+                </div>
                 <div class="metric__note">
                   <img src="assets/check.svg" alt="" />
                   <span>You&rsquo;ve met your sales target!</span>
@@ -202,39 +234,72 @@
               </div>
             </div>
 
-            <!-- Variant 1: trimmed bio card — 2×2 tile grid raised under the Gold Seller tier -->
+            <!-- Variant 1: trimmed bio card — 2×2 tile grid raised under the Gold Seller tier.
+                 Goal caption sits below the bar, aligned to the dashed marker (see V1 CSS). -->
             <div class="metrics-grid metrics--inline-tiles">
               <div class="mtile tip" data-tip="You respond to customers quickly!">
                 <div class="mtile__head">
                   <span class="mtile__label">Message Response</span>
                   <img class="mtile__status" src="assets/check.svg" alt="On track" />
                 </div>
-                <span class="mtile__value">100%</span>
-                <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="mtile__value">100%</span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                    <span class="bar__marker" style="left:96%"></span>
+                    <span class="bar-goal" style="left:96%; transform:translateX(-100%)">Goal 100%</span>
+                  </div>
+                </div>
               </div>
               <div class="mtile tip" data-tip="Respond to offers and orders within 24 hours to boost your score.">
                 <div class="mtile__head">
                   <span class="mtile__label">Offer &amp; Order Rate</span>
                   <img class="mtile__status" src="assets/alert.svg" alt="Needs attention" />
                 </div>
-                <span class="mtile__value">86.4%</span>
-                <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="mtile__value">86.4%</span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:86.4%"></div></div>
+                    <span class="bar__marker" style="left:90%"></span>
+                    <span class="bar-goal" style="left:90%">Goal 90%</span>
+                  </div>
+                </div>
               </div>
               <div class="mtile tip" data-tip="Take unavailable items off platform before buyers find them.">
                 <div class="mtile__head">
                   <span class="mtile__label">INA Rate</span>
                   <img class="mtile__status" src="assets/alert.svg" alt="Needs attention" />
                 </div>
-                <span class="mtile__value">6.4% <span class="mtile__sub">· 2 listings</span></span>
-                <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="mtile__value">6.4% <span class="mtile__sub">· 2 listings</span></span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:64%"></div></div>
+                    <span class="bar__marker" style="left:50%"></span>
+                    <span class="bar-goal" style="left:50%">Goal &le;5%</span>
+                  </div>
+                </div>
               </div>
               <div class="mtile tip" data-tip="You&rsquo;ve met your sales target!">
                 <div class="mtile__head">
                   <span class="mtile__label">Sales</span>
                   <img class="mtile__status" src="assets/check.svg" alt="On track" />
                 </div>
-                <span class="mtile__value">$1,500 <span class="mtile__sub">· 4 orders</span></span>
-                <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="mtile__value">$1,500 <span class="mtile__sub">· 4 orders</span></span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                    <span class="bar__marker" style="left:96%"></span>
+                    <span class="bar-goal" style="left:96%; transform:translateX(-100%)">Goal $1,500</span>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
@@ -248,32 +313,64 @@
                   <span class="mtile__label">Message Response</span>
                   <img class="mtile__status" src="assets/check.svg" alt="On track" />
                 </div>
-                <span class="mtile__value">100%</span>
-                <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="mtile__value">100%</span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                    <span class="bar__marker" style="left:96%"></span>
+                    <span class="bar-goal" style="left:96%; transform:translateX(-100%)">Goal 100%</span>
+                  </div>
+                </div>
               </div>
               <div class="mtile tip" data-tip="Respond to offers and orders within 24 hours to boost your score.">
                 <div class="mtile__head">
                   <span class="mtile__label">Offer &amp; Order Rate</span>
                   <img class="mtile__status" src="assets/alert.svg" alt="Needs attention" />
                 </div>
-                <span class="mtile__value">86.4%</span>
-                <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="mtile__value">86.4%</span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:86.4%"></div></div>
+                    <span class="bar__marker" style="left:90%"></span>
+                    <span class="bar-goal" style="left:90%">Goal 90%</span>
+                  </div>
+                </div>
               </div>
               <div class="mtile tip" data-tip="Take unavailable items off platform before buyers find them.">
                 <div class="mtile__head">
                   <span class="mtile__label">INA Rate</span>
                   <img class="mtile__status" src="assets/alert.svg" alt="Needs attention" />
                 </div>
-                <span class="mtile__value">6.4% <span class="mtile__sub">· 2 listings</span></span>
-                <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:87.86%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="mtile__value">6.4% <span class="mtile__sub">· 2 listings</span></span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar bar--thin"><div class="bar__fill bar__fill--orange" style="width:64%"></div></div>
+                    <span class="bar__marker" style="left:50%"></span>
+                    <span class="bar-goal" style="left:50%">Goal &le;5%</span>
+                  </div>
+                </div>
               </div>
               <div class="mtile tip" data-tip="You&rsquo;ve met your sales target!">
                 <div class="mtile__head">
                   <span class="mtile__label">Sales</span>
                   <img class="mtile__status" src="assets/check.svg" alt="On track" />
                 </div>
-                <span class="mtile__value">$1,500 <span class="mtile__sub">· 4 orders</span></span>
-                <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                <div class="meter">
+                  <div class="meter__head">
+                    <span class="mtile__value">$1,500 <span class="mtile__sub">· 4 orders</span></span>
+                  </div>
+                  <div class="meter__track">
+                    <div class="bar bar--thin"><div class="bar__fill bar__fill--green" style="width:100%"></div></div>
+                    <span class="bar__marker" style="left:96%"></span>
+                    <span class="bar-goal" style="left:96%; transform:translateX(-100%)">Goal $1,500</span>
+                  </div>
+                </div>
               </div>
             </div>
 

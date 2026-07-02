@@ -380,6 +380,7 @@ img { display: block; }
 .metric__value .sub { font-weight: 300; font-size: 16px; margin-left: 6px; }
 
 .bar {
+  position: relative;
   height: 14px;
   width: 100%;
   background: var(--track);
@@ -390,6 +391,33 @@ img { display: block; }
 .bar__fill { height: 100%; border-radius: 10px; }
 .bar__fill--green { background: var(--green-800); }
 .bar__fill--orange { background: var(--tangerine-500); }
+/* Goal meter: value + "Goal …" caption on one row above a bar with a
+   dashed goal-post marker straddling the track at the target position. */
+.meter { display: flex; flex-direction: column; gap: 8px; }
+.meter__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+.meter .metric__value { margin-top: 0; } /* neutralize the stacked pull-up inside the meter */
+.bar-goal {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  white-space: nowrap;
+}
+.meter__track { position: relative; }
+.bar__marker {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  left: 0; /* overridden inline per metric (the goal %) */
+  width: 0;
+  margin-left: -1px;
+  border-left: 1.5px dashed var(--border-hover, #b0b0b0);
+  pointer-events: none;
+}
 
 .metric__note {
   display: flex;
@@ -789,6 +817,17 @@ img { display: block; }
 .main[data-variant="1"] .welcome .mtile__label { color: var(--text-primary); }
 .main[data-variant="1"] .welcome .bar:has(.bar__fill--orange) {
   border: 2px solid var(--tangerine-brand);
+}
+/* Goal caption drops below the bar, centered under the dashed marker, smaller.
+   (Inline transform on met bars right-aligns the caption to the marker instead.) */
+.meter__track { margin-bottom: 18px; }
+.meter__track .bar-goal {
+  position: absolute;
+  top: calc(100% + 5px);
+  transform: translateX(-50%);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 1.2;
 }
 
 /* Variants 2 & 4: metrics live in the separate section below the card.
