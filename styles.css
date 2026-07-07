@@ -467,10 +467,10 @@ img { display: block; }
 .tvl__views strong { font-weight: 600; color: var(--text-primary); }
 .tvl__saves { font-size: 12px; font-weight: 300; color: var(--text-secondary); line-height: 1.4; }
 
-/* ───────────────  Recommendations carousel (Variant 1 only)  ─────────────── */
-/* Hidden everywhere by default; the trimmed bio card (V1) reveals it under itself. */
+/* ───────────────  Recommendations carousel (Variant 5 only)  ─────────────── */
+/* Hidden everywhere by default; the trimmed bio card (V5) reveals it under itself. */
 .reco { display: none; }
-.main[data-variant="1"] .reco { display: block; }
+.main[data-variant="5"] .reco { display: block; }
 
 .reco__card {
   position: relative;
@@ -665,6 +665,23 @@ img { display: block; }
 .see-more__icon { width: 8px; height: 8px; transition: transform 0.2s ease; }
 /* Rotate the plus 45° into an ✕ when expanded */
 .action-card--expanded .see-more__icon { transform: rotate(45deg); }
+
+/* ─────────────────────────────  News  ───────────────────────────── */
+.news { display: flex; flex-direction: column; gap: 9px; }
+.news__list { display: flex; flex-direction: column; }
+.news__item {
+  border: 1px solid var(--border-primary);
+  padding: 18px 27px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.news__item + .news__item { border-top: none; }
+.news__item:first-child { border-top-left-radius: 5px; border-top-right-radius: 5px; }
+.news__item:last-child { border-bottom-left-radius: 5px; border-bottom-right-radius: 5px; }
+.news__date { font-weight: 300; font-size: 12px; line-height: 1.5; letter-spacing: 1px; text-transform: uppercase; }
+.news__title { font-weight: 600; font-size: 14px; line-height: 1.5; }
+.news__body { font-weight: 300; font-size: 14px; line-height: 1.5; }
 
 /* ─────────────────────────  Variants  ───────────────────────── */
 .variant { display: none; }
@@ -877,26 +894,39 @@ img { display: block; }
 .welcome .metrics-inline-divider { display: none; }
 .main[data-variant="3"] .welcome .metrics--inline { display: flex; }
 .main[data-variant="3"] .welcome .metrics-inline-divider { display: block; }
-/* …and the separate section is hidden in Variants 1 & 3 */
+/* …and the separate section is hidden in Variants 1, 3 & 5 */
 .main[data-variant="1"] .metrics-card,
-.main[data-variant="3"] .metrics-card { display: none; }
+.main[data-variant="3"] .metrics-card,
+.main[data-variant="5"] .metrics-card { display: none; }
 
-/* Variant 1 (default) is a trimmed bio card: drop the info lines and badges so the
-   metrics rise up under the Gold Seller tier, rendered as the 2×2 tile grid. */
+/* Variants 1 (default) & 5 are a trimmed bio card: drop the info lines and badges
+   so the metrics rise up under the Gold Seller tier, rendered as the 2×2 tile grid.
+   V5 reuses V1's card treatment, then adds the reco carousel and hides News +
+   Top Viewed Listings (see the Variant 5 block below). */
 .main[data-variant="1"] .welcome .info-lines,
-.main[data-variant="1"] .welcome .badges { display: none; }
-.main[data-variant="1"] .welcome .metrics--inline-tiles { display: grid; column-gap: 24px; row-gap: 16px; }
-/* V1 tiles blend into the beige bio card — no white fill, no gray outline */
-.main[data-variant="1"] .welcome .mtile {
+.main[data-variant="1"] .welcome .badges,
+.main[data-variant="5"] .welcome .info-lines,
+.main[data-variant="5"] .welcome .badges { display: none; }
+.main[data-variant="1"] .welcome .metrics--inline-tiles,
+.main[data-variant="5"] .welcome .metrics--inline-tiles { display: grid; column-gap: 24px; row-gap: 16px; }
+/* Tiles blend into the beige bio card — no white fill, no gray outline */
+.main[data-variant="1"] .welcome .mtile,
+.main[data-variant="5"] .welcome .mtile {
   background: transparent;
   border: none;
   padding: 0;
 }
 /* Darker metric titles + an orange stroke around the incomplete (orange) bars */
-.main[data-variant="1"] .welcome .mtile__label { color: var(--text-primary); }
-.main[data-variant="1"] .welcome .bar:has(.bar__fill--orange) {
+.main[data-variant="1"] .welcome .mtile__label,
+.main[data-variant="5"] .welcome .mtile__label { color: var(--text-primary); }
+.main[data-variant="1"] .welcome .bar:has(.bar__fill--orange),
+.main[data-variant="5"] .welcome .bar:has(.bar__fill--orange) {
   border: 2px solid var(--tangerine-brand);
 }
+
+/* Variant 5 = the trimmed bio card + reco carousel, minus News & Top Viewed Listings */
+.main[data-variant="5"] .news,
+.main[data-variant="5"] .tvl { display: none; }
 /* Goal caption drops below the bar, centered under the dashed marker, smaller.
    (Inline transform on met bars right-aligns the caption to the marker instead.) */
 .meter__track { margin-bottom: 18px; }
@@ -993,17 +1023,18 @@ img { display: block; }
 /* Tablet & below: flatten the two columns into one stream and reorder so
    Action Required sits right under the bio card. `display: contents` hoists each
    column's sections to be direct flex children of .content, then `order` sequences
-   them: bio card → actions → metrics → top viewed. */
+   them: bio card → actions → metrics → top viewed → news. */
 @media (max-width: 980px) {
   /* align-items: stretch makes every stacked card span the full width */
   .content { flex-direction: column; align-items: stretch; padding: 18px; gap: 18px; }
   .col-left,
   .col-right { display: contents; }
   .welcome      { order: 1; padding: 20px; }
-  .reco         { order: 1; } /* stays directly under the bio card (V1 only) */
+  .reco         { order: 1; } /* stays directly under the bio card (V5 only) */
   .actions      { order: 2; }
   .metrics-card { order: 3; }
   .tvl          { order: 4; }
+  .news         { order: 5; }
   /* Reclaim the generous desktop spacing now that the list runs edge-to-edge */
   .action-row { padding: 16px 20px; }
   .action-row__main { gap: 18px; }
@@ -1041,6 +1072,7 @@ img { display: block; }
   .action-row { padding: 14px 16px; }
   .action-row__main { gap: 14px; }
   .action-thumb { width: 56px; height: 56px; }
+  .news__item { padding: 16px 18px; }
   .tvl__box { padding: 14px; }
 }
 

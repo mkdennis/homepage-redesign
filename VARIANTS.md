@@ -13,6 +13,7 @@ resolve to current numbers: `#3a`→2, `#3b`→4.
 | **2**   | Tiles + status icon | Separate section, **no** grey fill; each metric outlined in light-gray (`#ddd`) | 2×2 grid of tiles: label + ✓/! status icon, big value, thin bar (coaching copy → hover tooltip) |
 | **3**   | Metrics in bio card (original) | Inside the beige bio card | Stacked (label → value → bar → note) |
 | **4**   | Radial rings | Same outlined treatment as Variant 2 | 2×2 grid of donut rings: value in center, fill = value, color = health |
+| **5**   | Reco carousel, no News / Top Viewed | Same trimmed bio card as Variant 1 | Same 2×2 tiles as V1, **plus** a Recommendations carousel under the card; the News module and Top Viewed Listings are hidden. A streamlined-page variant. |
 
 ## Notes / history
 - V1 was originally "current homepage"; later the metrics were moved into a grey
@@ -37,14 +38,19 @@ resolve to current numbers: `#3a`→2, `#3b`→4.
   Pull it back in as its own variant once Figma access is available
   (file `GLw4SW9GOU1Tx5290KPtN1`, currently blocked by MCP rate limit).
 
-- On **2026-07-07** a **Recommendations carousel** (`.reco`, Figma node `5207-199`)
-  was added directly under the bio card, **Variant 1 only** (hidden by default,
-  revealed via `.main[data-variant="1"] .reco`). Slide 1 mirrors the Figma
-  "1stDibs 50 Collection" card exactly (slate wordmark banner + title + copy +
-  date + `< 1/4 >` controls). Slides 2–4 are prototype-placeholder recommendations
-  (reusing existing item images) so the 4-up carousel controls are functional —
-  only slide 1 was visible in the Figma. Carousel logic lives in the bottom
-  inline `<script>` (translateX track; prev/next disable at the ends).
+- On **2026-07-07** a new **Variant 5** was added: a streamlined page built on V1's
+  trimmed bio card, with a **Recommendations carousel** (`.reco`, Figma node
+  `5207-199`) directly under the bio card and the **News** module + **Top Viewed
+  Listings** hidden. Scoped entirely to `.main[data-variant="5"]` so Variants 1–4
+  are unchanged. Slide 1 of the carousel mirrors the Figma "1stDibs 50 Collection"
+  card exactly (slate wordmark banner + title + copy + date + `< 1/4 >` controls);
+  slides 2–4 are prototype-placeholder recommendations (reusing existing item
+  images) so the 4-up controls are functional — only slide 1 was visible in the
+  Figma. Carousel logic lives in the bottom inline `<script>` (translateX track;
+  prev/next disable at the ends).
+  - The carousel was first prototyped in V1 with News removed globally, then
+    (same day) that was reverted — News + Top Viewed restored to V1–4 — and the
+    whole treatment moved into this dedicated V5 so the existing variants stay put.
 
 ## Implementation
 - One homepage in the DOM; no page duplication. The stacked metrics exist twice
