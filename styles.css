@@ -467,6 +467,102 @@ img { display: block; }
 .tvl__views strong { font-weight: 600; color: var(--text-primary); }
 .tvl__saves { font-size: 12px; font-weight: 300; color: var(--text-secondary); line-height: 1.4; }
 
+/* ───────────────  Recommendations carousel (Variant 1 only)  ─────────────── */
+/* Hidden everywhere by default; the trimmed bio card (V1) reveals it under itself. */
+.reco { display: none; }
+.main[data-variant="1"] .reco { display: block; }
+
+.reco__card {
+  position: relative;
+  border: 1px solid var(--border-primary);
+  border-radius: 5px;
+  overflow: hidden;
+}
+.reco__viewport { overflow: hidden; }
+.reco__track { display: flex; transition: transform 0.35s ease; }
+/* Full-width slides; stretch so every slide matches the tallest — keeps the
+   date row (and the shared nav that aligns to it) on one baseline. */
+.reco__slide { flex: 0 0 100%; min-width: 0; display: flex; flex-direction: column; }
+
+.reco__hero { height: 208px; overflow: hidden; }
+.reco__hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* Slide 1 — the "1stDibs 50 Collection" branded banner */
+.reco__hero--collection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #6f8290; /* slate blue from the Figma banner */
+}
+.reco__wordmark {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  font-family: var(--font-serif);
+  line-height: 1;
+  text-align: center;
+}
+.reco__wm-top { font-size: 34px; letter-spacing: 0.5px; }
+.reco__wm-50 { position: relative; }
+.reco__wm-5 { color: var(--tangerine-500); }
+.reco__wm-collection { font-size: 40px; font-style: italic; margin-top: 2px; }
+
+.reco__body {
+  flex: 1;
+  padding: 20px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.reco__title {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.reco__desc {
+  font-size: 15px;
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+/* Date sits at the bottom of the body; margin-top:auto pins it so all four
+   slides align regardless of title/description length. Right padding leaves
+   room for the absolutely-positioned nav to avoid overlap. */
+.reco__foot { margin-top: auto; padding-top: 14px; padding-right: 96px; }
+.reco__date {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+/* Shared carousel controls, pinned bottom-right to line up with the date row */
+.reco__nav {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.reco__count { font-size: 14px; color: var(--text-secondary); font-variant-numeric: tabular-nums; }
+.reco__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--seller-primary);
+}
+.reco__arrow:disabled { color: var(--border-primary); cursor: default; }
+
 /* ─────────────────────────────  Action Required  ───────────────────────────── */
 .action-card {
   border: 1px solid var(--border-primary);
@@ -921,6 +1017,7 @@ img { display: block; }
   .col-left,
   .col-right { display: contents; }
   .welcome      { order: 1; padding: 20px; }
+  .reco         { order: 1; } /* stays directly under the bio card (V1 only) */
   .actions      { order: 2; }
   .metrics-card { order: 3; }
   .tvl          { order: 4; }

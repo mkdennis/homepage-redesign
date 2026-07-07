@@ -304,6 +304,69 @@
             </div>
           </section>
 
+          <!-- Recommendations carousel — Variant 1 only, sits directly under the bio card.
+               Slide 1 mirrors the Figma "1stDibs 50 Collection" card (node 5207-199);
+               slides 2–4 are prototype-placeholder recommendations so the 4-up carousel
+               controls are functional. -->
+          <section class="reco" id="reco" aria-roledescription="carousel" aria-label="Recommendations">
+            <div class="reco__card">
+              <div class="reco__viewport">
+                <div class="reco__track" id="recoTrack">
+                  <article class="reco__slide" role="group" aria-roledescription="slide" aria-label="1 of 4">
+                    <div class="reco__hero reco__hero--collection">
+                      <div class="reco__wordmark">
+                        <span class="reco__wm-top">The 1stDibs <span class="reco__wm-50"><span class="reco__wm-5">5</span>0</span></span>
+                        <span class="reco__wm-collection">Collection</span>
+                      </div>
+                    </div>
+                    <div class="reco__body">
+                      <h3 class="reco__title">Schedule Your Pieces for Design Lover&rsquo;s Sale</h3>
+                      <p class="reco__desc">Schedule your pieces for our upcoming Design Lover&rsquo;s Sale and select May 11th as the start date now to drive additional buyers to your listings.</p>
+                      <div class="reco__foot"><span class="reco__date">May 3, 2022</span></div>
+                    </div>
+                  </article>
+
+                  <article class="reco__slide" role="group" aria-roledescription="slide" aria-label="2 of 4">
+                    <div class="reco__hero"><img src="assets/item2-chandelier.jpg" alt="Antique crystal chandelier" /></div>
+                    <div class="reco__body">
+                      <h3 class="reco__title">Add Video to Your Top Listings</h3>
+                      <p class="reco__desc">Listings with a short video get noticeably more engagement. Add a clip to your most-viewed pieces to help buyers picture them at home.</p>
+                      <div class="reco__foot"><span class="reco__date">Apr 28, 2022</span></div>
+                    </div>
+                  </article>
+
+                  <article class="reco__slide" role="group" aria-roledescription="slide" aria-label="3 of 4">
+                    <div class="reco__hero"><img src="assets/item1-chairs.jpg" alt="Pair of upholstered armchairs" /></div>
+                    <div class="reco__body">
+                      <h3 class="reco__title">Respond to Your Open Offers</h3>
+                      <p class="reco__desc">You have 2 offers waiting. Buyers are far more likely to purchase when you reply within 24 hours &mdash; respond now to keep them moving.</p>
+                      <div class="reco__foot"><span class="reco__date">Apr 21, 2022</span></div>
+                    </div>
+                  </article>
+
+                  <article class="reco__slide" role="group" aria-roledescription="slide" aria-label="4 of 4">
+                    <div class="reco__hero"><img src="assets/item4-rug.jpg" alt="Hand-knotted vintage rug" /></div>
+                    <div class="reco__body">
+                      <h3 class="reco__title">Refresh Your Shipping Quotes</h3>
+                      <p class="reco__desc">Update shipping estimates on your oversized pieces so buyers see accurate costs at checkout and complete their orders without surprises.</p>
+                      <div class="reco__foot"><span class="reco__date">Apr 14, 2022</span></div>
+                    </div>
+                  </article>
+                </div>
+              </div>
+
+              <div class="reco__nav">
+                <button class="reco__arrow" id="recoPrev" type="button" aria-label="Previous recommendation" disabled>
+                  <svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><path d="M8 1 1 8l7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+                <span class="reco__count" id="recoCount" aria-live="polite">1 / 4</span>
+                <button class="reco__arrow" id="recoNext" type="button" aria-label="Next recommendation">
+                  <svg viewBox="0 0 10 16" width="10" height="16" aria-hidden="true"><path d="M2 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </button>
+              </div>
+            </div>
+          </section>
+
           <!-- Seller performance metrics — separate section (Variants 2 & 4) -->
           <section class="metrics-card" id="metricsCard">
             <!-- Variant 2 · Tiles -->
@@ -765,6 +828,29 @@
           seeMore.setAttribute('aria-expanded', String(expanded));
           seeMoreLabel.textContent = expanded ? 'See Fewer Actions' : 'See More Actions';
         });
+      }
+
+      // ── Recommendations carousel (Variant 1) ──
+      var recoTrack = document.getElementById('recoTrack');
+      if (recoTrack) {
+        var recoCount = document.getElementById('recoCount');
+        var recoPrev = document.getElementById('recoPrev');
+        var recoNext = document.getElementById('recoNext');
+        var recoTotal = recoTrack.children.length;
+        var recoIndex = 0;
+        function renderReco() {
+          recoTrack.style.transform = 'translateX(-' + (recoIndex * 100) + '%)';
+          recoCount.textContent = (recoIndex + 1) + ' / ' + recoTotal;
+          recoPrev.disabled = recoIndex === 0;
+          recoNext.disabled = recoIndex === recoTotal - 1;
+        }
+        recoPrev.addEventListener('click', function () {
+          if (recoIndex > 0) { recoIndex--; renderReco(); }
+        });
+        recoNext.addEventListener('click', function () {
+          if (recoIndex < recoTotal - 1) { recoIndex++; renderReco(); }
+        });
+        renderReco();
       }
 
       // ── Prototype variant switcher ──

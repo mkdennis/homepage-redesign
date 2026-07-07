@@ -37,6 +37,15 @@ resolve to current numbers: `#3a`→2, `#3b`→4.
   Pull it back in as its own variant once Figma access is available
   (file `GLw4SW9GOU1Tx5290KPtN1`, currently blocked by MCP rate limit).
 
+- On **2026-07-07** a **Recommendations carousel** (`.reco`, Figma node `5207-199`)
+  was added directly under the bio card, **Variant 1 only** (hidden by default,
+  revealed via `.main[data-variant="1"] .reco`). Slide 1 mirrors the Figma
+  "1stDibs 50 Collection" card exactly (slate wordmark banner + title + copy +
+  date + `< 1/4 >` controls). Slides 2–4 are prototype-placeholder recommendations
+  (reusing existing item images) so the 4-up carousel controls are functional —
+  only slide 1 was visible in the Figma. Carousel logic lives in the bottom
+  inline `<script>` (translateX track; prev/next disable at the ends).
+
 ## Implementation
 - One homepage in the DOM; no page duplication. The stacked metrics exist twice
   (inline copy in `.welcome`, and `.metrics--stack` in `.metrics-card`); the three
